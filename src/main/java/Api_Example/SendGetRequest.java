@@ -4,6 +4,7 @@ import okhttp3.HttpUrl;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class SendGetRequest {
@@ -50,6 +51,44 @@ public class SendGetRequest {
             JSONObject jsonObject = new JSONObject(response.body().string());
 
             System.out.println(jsonObject);     // הדפסה לצורך בדיקה
+
+
+            // ======== דוגמאות של שליפת טיפוסים שונים ==========
+
+            // 🔹 מחרוזת רגילה
+            if (jsonObject.has("extra")) {
+                String extra = jsonObject.getString("extra");
+                System.out.println("extra: " + extra);
+            }
+
+            // 🔹 מספר שלם
+            if (jsonObject.has("number")) {
+                int number = jsonObject.getInt("number");
+                System.out.println("number: " + number);
+            }
+
+            // 🔹 ערך בוליאני
+            if (jsonObject.has("success")) {
+                boolean success = jsonObject.getBoolean("success");
+                System.out.println("success: " + success);
+            }
+
+            // 🔹 אובייקט פנימי
+            if (jsonObject.has("user")) {
+                JSONObject userObj = jsonObject.getJSONObject("user");
+                System.out.println("user.name: " + userObj.getString("name"));
+                System.out.println("user.age: " + userObj.getInt("age"));
+            }
+
+            // 🔹 מערך JSON
+            if (jsonObject.has("items")) {
+                JSONArray items = jsonObject.getJSONArray("items");
+                for (int i = 0; i < items.length(); i++) {
+                    System.out.println("item " + i + ": " + items.getString(i));
+                }
+            }
+
+            // ======== דוגמאות של שליפת טיפוסים שונים ==========
 
 
             return jsonObject.getString("extra");
