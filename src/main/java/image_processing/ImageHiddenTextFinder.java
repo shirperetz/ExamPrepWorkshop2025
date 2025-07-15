@@ -8,7 +8,7 @@ import java.util.*;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class ImageTester {
+public class ImageHiddenTextFinder {
 
 }
 
@@ -90,7 +90,7 @@ class QRNumberReveal1 {
  */
 class RemoveCommonColors1 {
     public static void main(String[] args) {
-        run("src/main/resources/Image_from_ws_2024_a_helper.png", 8000);  // 10 זה מספר הצבעים להסרה
+        run("src/main/resources/Hidden_Number_Image.jpg", 1000);  // 10 זה מספר הצבעים להסרה
     }
 
     public static void run(String path, int topColorsToRemove) {
