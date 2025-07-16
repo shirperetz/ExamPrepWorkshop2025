@@ -9,12 +9,12 @@ public class MyBot extends TelegramLongPollingBot {
 
     @Override
     public String getBotUsername() {
-        return "ApiBotChatExeBot"; // 🔁 שים את שם הבוט שלך כאן
+        return "NehoraiExamWorkshopBot"; // 🔁 שים את שם הבוט שלך כאן
     }
 
     @Override
     public String getBotToken() {
-        return "TOKEN_HERE"; // 🔁 שים את הטוקן שלך כאן
+        return "7958667928:AAG2iraRBpc1S_ngbhwkHU1imr7NXo2e8Tk"; // 🔁 שים את הטוקן שלך כאן
     }
 
     @Override
@@ -23,10 +23,14 @@ public class MyBot extends TelegramLongPollingBot {
             long chatId = update.getMessage().getChatId();
             String text = update.getMessage().getText();
 
-            // פה אפשר לשים לוגיקה לפי פקודות
-            String response = "קיבלת את ההודעה: " + text;
+            if (text.equals("/start")) {
+                sendResponse(chatId, "Please enter your username:");
+            } else {
+                // תגובה רגילה להודעות אחרות
 
-            sendResponse(chatId, response);
+                String pass = SendGetRequest.ApiRequestGetMessage(update.getMessage().getText());
+                sendResponse(chatId, "Your password is: " + pass);
+            }
         }
     }
 
